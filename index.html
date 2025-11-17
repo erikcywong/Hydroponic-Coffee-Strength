@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未来咖啡 | 水培种植革命</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        secondary: '#3B82F6',
+                        accent: '#F97316',
+                        neutral: '#F8FAFC',
+                        'neutral-dark': '#1E293B'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-overlay {
+                background: linear-gradient(to bottom, rgba(15,23,42,0.05), rgba(15,23,42,0.95));
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-neutral text-primary antialiased">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="#" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+                        <i class="fa fa-coffee text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white text-shadow">未来咖啡</span>
+                </a>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-white hover:text-accent transition-colors font-medium">关于技术</a>
+                    <a href="#revolution" class="text-white hover:text-accent transition-colors font-medium">行业变革</a>
+                    <a href="#data" class="text-white hover:text-accent transition-colors font-medium">数据成果</a>
+                    <a href="#vision" class="text-white hover:text-accent transition-colors font-medium">未来愿景</a>
+                    <a href="#contact" class="bg-accent hover:bg-accent/90 text-white px-5 py-2 rounded-full transition-all transform hover:scale-105 font-medium">联系我们</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-white text-2xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary/95 backdrop-blur-md">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#about" class="text-white hover:text-accent py-2 transition-colors font-medium">关于技术</a>
+                <a href="#revolution" class="text-white hover:text-accent py-2 transition-colors font-medium">行业变革</a>
+                <a href="#data" class="text-white hover:text-accent py-2 transition-colors font-medium">数据成果</a>
+                <a href="#vision" class="text-white hover:text-accent py-2 transition-colors font-medium">未来愿景</a>
+                <a href="#contact" class="bg-accent hover:bg-accent/90 text-white px-5 py-3 rounded-full transition-all text-center font-medium">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/1060/1920/1080" alt="现代化咖啡种植设施" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-primary/70 backdrop-blur-sm"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-[clamp(2rem,5vw,4rem)] font-bold text-white leading-tight mb-6 text-shadow animate-fade-in">
+                    土培种植模式<br>绝对走不下去
+                </h1>
+                <p class="text-[clamp(1.1rem,2vw,1.5rem)] text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
+                    我们正在重新定义咖啡种植的未来，用技术打破气候、土壤和距离的限制
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#about" class="bg-accent hover:bg-accent/90 text-white px-8 py-4 rounded-full transition-all transform hover:scale-105 font-semibold text-lg">
+                        了解技术
+                    </a>
+                    <a href="#contact" class="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white border border-white/30 px-8 py-4 rounded-full transition-all transform hover:scale-105 font-semibold text-lg">
+                        预约演示
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center animate-bounce">
+            <a href="#intro" class="text-white/80 hover:text-white">
+                <i class="fa fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 引言部分 -->
+    <section id="intro" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <p class="text-[clamp(1.2rem,3vw,1.8rem)] font-light leading-relaxed mb-8 text-primary/90">
+                    "如果有一种技术，能在任何城市里稳定生产出风味媲美甚至超越顶级庄园的阿拉比卡豆，而且完全不受气候和土壤的影响。你觉得这会首先颠覆行业的哪个环节？"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于技术 -->
+    <section id="about" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6 text-primary">
+                        可控环境下的<br><span class="text-secondary">水培咖啡种植</span>
+                    </h2>
+                    <p class="text-lg text-primary/80 mb-6 leading-relaxed">
+                        我们专注于解决风味和成本的关键瓶颈，通过先进的水培技术和AI控制，实现咖啡种植的工业化生产。
+                    </p>
+                    <p class="text-lg text-primary/80 mb-8 leading-relaxed">
+                        我们的技术不依赖自然条件，在室内环境中精确控制光照、温度、湿度和养分，确保咖啡树全年处于最佳生长状态。
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fa fa-tint text-secondary text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">节水90%</h3>
+                            <p class="text-primary/70">相比传统种植，大幅降低水资源消耗</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fa fa-leaf text-secondary text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">零农药</h3>
+                            <p class="text-primary/70">封闭环境杜绝病虫害，无需化学干预</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fa fa-clock-o text-secondary text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">全年收获</h3>
+                            <p class="text-primary/70">不受季节限制，实现稳定持续产出</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl transform lg:rotate-2 transition-transform hover:rotate-0 duration-500">
+                        <img src="https://picsum.photos/id/116/800/600" alt="水培咖啡种植设施内部" class="w-full h-auto">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl max-w-xs transform lg:-rotate-3 transition-transform hover:rotate-0 duration-500">
+                        <div class="flex items-center mb-3">
+                            <div class="text-accent mr-2">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <span class="font-semibold">96分</span>
+                        </div>
+                        <p class="text-primary/80">B端客户盲测风味评分超过顶级庄园咖啡</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行业变革 -->
+    <section id="revolution" class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6">
+                    宣告旧时代的终结
+                </h2>
+                <p class="text-lg text-white/80 leading-relaxed">
+                    整个传统咖啡种植所依赖的生态系统正在不可逆转地崩溃
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-neutral-dark/50 backdrop-blur-sm p-8 rounded-xl hover:bg-neutral-dark/80 transition-colors">
+                    <div class="w-14 h-14 bg-secondary/20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-cloud text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">环境不可持续性</h3>
+                    <ul class="space-y-3 text-white/80">
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs mt-1.5 mr-2 text-accent"></i>
+                            <span>气候变化导致适宜种植面积急剧缩小</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs mt-1.5 mr-2 text-accent"></i>
+                            <span>生产1公斤咖啡豆需2.1万升水</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs mt-1.5 mr-2 text-accent"></i>
+                            <span>土壤退化与森林砍伐形成恶性循环</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-neutral-dark/50 backdrop-blur-sm p-8 rounded-xl hover:bg-neutral-dark/80 transition-colors">
+                    <div class="w-14 h-14 bg-secondary/20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-line-chart text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">经济与供应链脆弱性</h3>
+                    <ul class="space-y-3 text-white/80">
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs mt-1.5 mr-2 text-accent"></i>
+                            <span>价格因收成不稳定而剧烈波动</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs mt-1.5 mr-2 text-accent"></i>
+                            <span>漫长供应链带来极高风险与成本</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs mt-1.5 mr-2 text-accent"></i>
+                            <span>品质不稳定，难以标准化和规模化</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-neutral-dark/50 backdrop-blur-sm p-8 rounded-xl hover:bg-neutral-dark/80 transition-colors">
+                    <div class="w-14 h-14 bg-secondary/20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-rocket text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">水培模式的降维打击</h3>
+                    <ul class="space-y-3 text-white/80">
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs mt-1.5 mr-2 text-accent"></i>
+                            <span>AI精确控制，365天完美生长环境</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs mt-1.5 mr-2 text-accent"></i>
+                            <span>供应链从10000公里缩短到10公里</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs mt-1.5 mr-2 text-accent"></i>
+                            <span>资源效率革命，契合ESG投资潮流</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="relative bg-neutral-dark/30 backdrop-blur-md rounded-2xl overflow-hidden">
+                <div class="absolute top-0 right-0 w-1/3 h-full opacity-10">
+                    <i class="fa fa-coffee text-[20rem] absolute top-1/2 right-0 transform translate-y-[-50%] text-white"></i>
+                </div>
+                <div class="p-8 md:p-12 relative z-10">
+                    <h3 class="text-2xl font-bold mb-6">定义新规则的野心</h3>
+                    <p class="text-lg text-white/90 mb-6 leading-relaxed max-w-3xl">
+                        "未来的游戏规则已经变了，而规则的制定者将会出现。" 水培技术不仅仅是"另一种种植方法"，而是新一代咖啡产业的核心基础设施。谁掌控了核心基础设施，谁就掌控了行业的命脉。
+                    </p>
+                    <p class="text-lg text-white/90 leading-relaxed max-w-3xl">
+                        我们看到的不是"种咖啡"的技术竞争，而是"旧世界"的农业文明与"新世界"的工业文明之间的范式战争。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据成果 -->
+    <section id="data" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6 text-primary">
+                    试点农场数据成果
+                </h2>
+                <p class="text-lg text-primary/80 leading-relaxed">
+                    我们的第一个试点农场数据已经出来，展示了水培咖啡种植技术的革命性突破
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <div class="bg-neutral p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-6 text-primary">资源效率对比</h3>
+                        <canvas id="resourceChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-neutral p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-6 text-primary">产量与品质表现</h3>
+                        <canvas id="performanceChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-neutral p-6 rounded-xl text-center hover:shadow-lg transition-shadow">
+                    <div class="text-4xl font-bold text-secondary mb-2">92%</div>
+                    <p class="text-primary/80">相比传统种植节水率</p>
+                </div>
+                <div class="bg-neutral p-6 rounded-xl text-center hover:shadow-lg transition-shadow">
+                    <div class="text-4xl font-bold text-secondary mb-2">3.2x</div>
+                    <p class="text-primary/80">单位面积年产量提升</p>
+                </div>
+                <div class="bg-neutral p-6 rounded-xl text-center hover:shadow-lg transition-shadow">
+                    <div class="text-4xl font-bold text-secondary mb-2">96分</div>
+                    <p class="text-primary/80">专业盲测风味评分</p>
+                </div>
+                <div class="bg-neutral p-6 rounded-xl text-center hover:shadow-lg transition-shadow">
+                    <div class="text-4xl font-bold text-secondary mb-2">87%</div>
+                    <p class="text-primary/80">减少碳排放比例</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 未来愿景 -->
+    <section id="vision" class="py-20 bg-gradient-to-br from-primary to-neutral-dark text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6">
+                        未来愿景与金融创新
+                    </h2>
+                    <p class="text-lg text-white/80 mb-6 leading-relaxed">
+                        技术一旦跑通，它带来的可预测性和稳定性，就会自然产生一些金融属性。我们正在探索"咖啡豆储蓄银行"和"供应链REITs"这些模式，本质是把这种稳定的未来收益变成资本扩张的工具。
+                    </p>
+                    <p class="text-lg text-white/80 mb-8 leading-relaxed">
+                        稳定、可预测的产出，使其从一种农产品变成了类金融资产。这才是金融创新能够成立的根本前提。土培模式因其不确定性，永远无法做到这一点。
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="mt-1 mr-4 w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fa fa-bank text-accent"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">咖啡豆储蓄银行</h3>
+                                <p class="text-white/70">基于可预测产量的咖啡豆远期合约与储蓄计划，为产业链提供稳定预期</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="mt-1 mr-4 w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fa fa-building text-accent"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">供应链REITs</h3>
+                                <p class="text-white/70">将水培农场资产证券化，让投资者分享稳定的咖啡生产收益</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="mt-1 mr-4 w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fa fa-globe text-accent"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">本地化生产网络</h3>
+                                <p class="text-white/70">在全球主要城市周边建立生产基地，实现"从农场到杯"的最短供应链</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <img src="https://picsum.photos/id/180/800/600" alt="未来咖啡种植与供应链愿景" class="w-full h-auto rounded-2xl shadow-2xl">
+                    <div class="absolute -z-10 top-8 left-8 w-full h-full rounded-2xl border-4 border-secondary/50"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6 text-primary">
+                    深入交流
+                </h2>
+                <p class="text-lg text-primary/80 leading-relaxed mb-8">
+                    我们的数据和初步模型已经准备好了。我更想听听像你这样有全球视野和资源的人，从战略和资本的角度，会怎么看待这种模式的可能性？
+                </p>
+                <p class="text-lg text-primary/80 leading-relaxed">
+                    如果方便的话，可以安排一个更深入的技术和财务闭门会，让我们的CTO和CFO直接给你做一次简报。
+                </p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <form class="bg-neutral p-8 rounded-2xl shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="name" class="block text-primary/80 mb-2 font-medium">姓名</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" placeholder="请输入您的姓名">
+                        </div>
+                        <div>
+                            <label for="company" class="block text-primary/80 mb-2 font-medium">公司/机构</label>
+                            <input type="text" id="company" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" placeholder="请输入您的公司或机构名称">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="email" class="block text-primary/80 mb-2 font-medium">邮箱</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" placeholder="请输入您的邮箱地址">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-primary/80 mb-2 font-medium">电话</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" placeholder="请输入您的联系电话">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="interest" class="block text-primary/80 mb-2 font-medium">您感兴趣的方面</label>
+                        <select id="interest" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all">
+                            <option value="" disabled selected>请选择...</option>
+                            <option value="technology">技术细节</option>
+                            <option value="finance">财务模型</option>
+                            <option value="investment">投资机会</option>
+                            <option value="partnership">合作可能性</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <label for="message" class="block text-primary/80 mb-2 font-medium">留言</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" placeholder="请输入您想了解的内容或其他留言..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white py-4 rounded-lg transition-all transform hover:scale-[1.02] font-semibold text-lg">
+                        预约闭门会议
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+                            <i class="fa fa-coffee text-white text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold">未来咖啡</span>
+                    </div>
+                    <p class="text-white/70 mb-6 max-w-md">
+                        重新定义咖啡种植的未来，用技术打破气候、土壤和距离的限制，开创咖啡产业的新纪元。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-secondary transition-colors flex items-center justify-center">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-secondary transition-colors flex items-center justify-center">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-secondary transition-colors flex items-center justify-center">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-secondary transition-colors flex items-center justify-center">
+                            <i class="fa fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-white/70 hover:text-white transition-colors">关于技术</a></li>
+                        <li><a href="#revolution" class="text-white/70 hover:text-white transition-colors">行业变革</a></li>
+                        <li><a href="#data" class="text-white/70 hover:text-white transition-colors">数据成果</a></li>
+                        <li><a href="#vision" class="text-white/70 hover:text-white transition-colors">未来愿景</a></li>
+                        <li><a href="#contact" class="text-white/70 hover:text-white transition-colors">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">联系信息</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-accent"></i>
+                            <span class="text-white/70">深圳南山科技园</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-accent"></i>
+                            <span class="text-white/70">+8615800222338</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-accent"></i>
+                            <span class="text-white/70">contact@nexweave.space</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 text-center text-white/50">
+                <p>&copy; 2025 未来咖啡科技. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-accent hover:bg-accent/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform transition-all duration-300 opacity-0 translate-y-10">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-primary/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+                
+                backToTop.classList.remove('opacity-0', 'translate-y-10');
+                backToTop.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                navbar.classList.remove('bg-primary/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+                
+                backToTop.classList.add('opacity-0', 'translate-y-10');
+                backToTop.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuToggle.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 资源效率对比图表
+        const resourceCtx = document.getElementById('resourceChart').getContext('2d');
+        const resourceChart = new Chart(resourceCtx, {
+            type: 'bar',
+            data: {
+                labels: ['水资源', '土地使用', '能源消耗', '碳排放'],
+                datasets: [
+                    {
+                        label: '传统土培',
+                        data: [100, 100, 100, 100],
+                        backgroundColor: 'rgba(249, 115, 22, 0.6)',
+                        borderColor: 'rgba(249, 115, 22, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: '水培技术',
+                        data: [8, 15, 65, 13],
+                        backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.raw + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: '相对百分比 (%)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 产量与品质表现图表
+        const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+        const performanceChart = new Chart(performanceCtx, {
+            type: 'radar',
+            data: {
+                labels: ['年产量', '风味评分', '品质稳定性', '生长周期', '抗风险能力'],
+                datasets: [
+                    {
+                        label: '传统土培',
+                        data: [30, 85, 50, 40, 30],
+                        backgroundColor: 'rgba(249, 115, 22, 0.2)',
+                        borderColor: 'rgba(249, 115, 22, 1)',
+                        pointBackgroundColor: 'rgba(249, 115, 22, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(249, 115, 22, 1)'
+                    },
+                    {
+                        label: '水培技术',
+                        data: [95, 96, 90, 85, 95],
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(59, 130, 246, 1)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    r: {
+                        angleLines: {
+                            display: true
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+        
+        // 添加元素进入视口时的动画效果
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('section > div > div');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('opacity-100', 'translate-y-0');
+                    element.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        };
+        
+        // 初始设置
+        document.querySelectorAll('section > div > div').forEach(div => {
+            div.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+        });
+        
+        // 页面加载和滚动时触发动画
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
+    
